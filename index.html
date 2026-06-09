@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحارثي للسيارات</title>
+  <style>
+    :root {
+      --white: #ffffff;
+      --cream: #f7efe1;
+      --beige: #d8c3a5;
+      --gold: #caa24d;
+      --dark-gold: #8c6b25;
+      --black: #121212;
+      --soft-black: #1d1b18;
+      --muted: #6f665b;
+      --card: rgba(255, 255, 255, 0.88);
+      --shadow: 0 24px 60px rgba(18, 18, 18, 0.16);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(202, 162, 77, 0.18), transparent 34rem),
+        linear-gradient(180deg, var(--cream), var(--white) 48%, #f2eadc);
+      color: var(--soft-black);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.76)),
+        radial-gradient(circle at center, rgba(202, 162, 77, 0.16), transparent 40rem);
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(202, 162, 77, 0.42);
+      border-radius: 30px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .nav {
+      position: absolute;
+      top: 22px;
+      right: 50%;
+      transform: translateX(50%);
+      width: min(1160px, calc(100% - 32px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.34);
+      backdrop-filter: blur(14px);
+      z-index: 4;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--black);
+      background: linear-gradient(135deg, #fff3bf, var(--gold));
+      box-shadow: 0 0 26px rgba(202, 162, 77, 0.45);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #ffe19a;
+    }
+
+    .hero-content {
+      width: min(900px, calc(100% - 32px));
+      padding: 120px 0 56px;
+      text-align: center;
+    }
+
+    .banner-card {
+      width: min(760px, 100%);
+      margin: 0 auto 28px;
+      padding: 10px;
+      border: 1px solid rgba(202, 162, 77, 0.54);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+    }
+
+    .banner-card img {
+      width: 100%;
+      aspect-ratio: 16 / 8.2;
+      object-fit: cover;
+      border-radius: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: #ffe7a6;
+      font-weight: 700;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .eyebrow::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      color: #f7d27a;
+      text-shadow: 0 6px 22px rgba(0, 0, 0, 0.62);
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(1.2rem, 2.8vw, 2rem);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-gold {
+      color: var(--black);
+      background: linear-gradient(135deg, #fff0a9, var(--gold));
+      box-shadow: 0 14px 34px rgba(202, 162, 77, 0.32);
+    }
+
+    .btn-dark {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(18, 18, 18, 0.54);
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .section-title span {
+      color: var(--dark-gold);
+      font-weight: 800;
+    }
+
+    .section-title h2 {
+      margin-top: 8px;
+      color: var(--black);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.25;
+    }
+
+    .section-title p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .lux-card {
+      border: 1px solid rgba(202, 162, 77, 0.25);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .about-text {
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .about-text h3 {
+      margin-bottom: 12px;
+      font-size: 1.75rem;
+      color: var(--black);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .feature {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(202, 162, 77, 0.14), rgba(255, 255, 255, 0.9));
+      color: var(--black);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .video-box {
+      padding: 10px;
+      background: linear-gradient(135deg, rgba(202, 162, 77, 0.42), rgba(18, 18, 18, 0.9));
+    }
+
+    .video-box video {
+      width: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .cars-grid,
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .car-card,
+    .service-card,
+    .contact-card {
+      position: relative;
+      border: 1px solid rgba(202, 162, 77, 0.24);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .car-card::before,
+    .service-card::before,
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 24px;
+      top: 0;
+      height: 3px;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .car-body,
+    .service-card,
+    .contact-card {
+      padding: 24px;
+    }
+
+    .car-body h3,
+    .service-card h3 {
+      margin-bottom: 8px;
+      color: var(--black);
+      font-size: 1.35rem;
+    }
+
+    .specs {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .specs li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .specs li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(202, 162, 77, 0.16);
+    }
+
+    .price {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--dark-gold);
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .services {
+      background:
+        linear-gradient(135deg, rgba(18, 18, 18, 0.92), rgba(36, 31, 24, 0.9)),
+        radial-gradient(circle at top left, rgba(202, 162, 77, 0.28), transparent 30rem);
+      color: var(--white);
+    }
+
+    .services .section-title h2,
+    .services .section-title p {
+      color: var(--white);
+    }
+
+    .services .section-title p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      backdrop-filter: blur(12px);
+      border-color: rgba(202, 162, 77, 0.28);
+    }
+
+    .service-card h3 {
+      color: #ffe19a;
+    }
+
+    .service-card p {
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 18px;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      color: var(--black);
+      background: linear-gradient(135deg, #fff0a9, var(--gold));
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+    }
+
+    .phone {
+      color: var(--dark-gold);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .contact-note {
+      color: var(--muted);
+    }
+
+    .contact-image {
+      min-height: 340px;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55)),
+        url("hero.jpg") center/cover;
+    }
+
+    .footer {
+      padding: 26px 0 92px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .chat-launcher {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 20;
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--black);
+      background: linear-gradient(135deg, #fff0a9, var(--gold));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .chat-widget {
+      position: fixed;
+      left: 18px;
+      bottom: 88px;
+      z-index: 19;
+      width: min(360px, calc(100% - 32px));
+      overflow: hidden;
+      border: 1px solid rgba(202, 162, 77, 0.34);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+      transform: translateY(18px) scale(0.96);
+      transform-origin: bottom left;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .chat-widget.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--black), #2c2518);
+    }
+
+    .chat-header strong {
+      color: #ffe19a;
+    }
+
+    .close-chat {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    .chat-messages {
+      height: 280px;
+      padding: 16px;
+      overflow-y: auto;
+      background: #fbf6ed;
+    }
+
+    .message {
+      width: fit-content;
+      max-width: 88%;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      color: var(--soft-black);
+      background: var(--white);
+      box-shadow: 0 8px 20px rgba(18, 18, 18, 0.08);
+    }
+
+    .message.user {
+      margin-right: auto;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--dark-gold), var(--gold));
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid rgba(202, 162, 77, 0.2);
+      background: var(--white);
+    }
+
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid rgba(202, 162, 77, 0.34);
+      border-radius: 999px;
+      padding: 12px 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .chat-form input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(202, 162, 77, 0.14);
+    }
+
+    .chat-form button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0 16px;
+      color: var(--black);
+      background: linear-gradient(135deg, #fff0a9, var(--gold));
+      cursor: pointer;
+      font: inherit;
+      font-weight: 900;
+    }
+
+    @media (max-width: 920px) {
+      .nav {
+        align-items: flex-start;
+        border-radius: 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .about-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .cars-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero::after {
+        inset: 12px;
+        border-radius: 22px;
+      }
+
+      .hero-content {
+        padding-top: 110px;
+      }
+
+      .banner-card {
+        border-radius: 22px;
+      }
+
+      .banner-card img {
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        width: 32px;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .cars-grid,
+      .services-grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .chat-widget {
+        left: 12px;
+        bottom: 82px;
+        width: calc(100% - 24px);
+      }
+
+      .chat-launcher {
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <video class="hero-video" src="alharthi-video.mp4" autoplay muted loop playsinline></video>
+
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#home" aria-label="الحارثي للسيارات">
+        <span class="brand-mark">ح</span>
+        <span>الحارثي للسيارات</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">نبذة</a>
+        <a href="#cars">السيارات</a>
+        <a href="#tuning">التعديل</a>
+        <a href="#maintenance">الصيانة</a>
+        <a href="#contact">التواصل</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="banner-card" aria-label="صورة شعار الحارثي للسيارات">
+        <img src="hero.jpg" alt="بنر الحارثي للسيارات" />
+      </div>
+      <span class="eyebrow">نخبة السيارات الرياضية</span>
+      <h1>الحارثي للسيارات</h1>
+      <p>الطريق للجميع والتميز لنا</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%AB%D9%8A%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener">واتساب مباشر</a>
+        <a class="btn btn-dark" href="#cars">استعرض السيارات</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <span>نبذة عن المعرض</span>
+          <h2>اختيار فاخر لعشاق الأداء والحضور</h2>
+          <p>نقدم سيارات رياضية وفاخرة منتقاة بعناية، مع خدمة حجز سريعة واستشارات تناسب ذوقك وميزانيتك.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="lux-card about-text">
+            <h3>لماذا الحارثي للسيارات؟</h3>
+            <p>لأن التميز يبدأ من التفاصيل: سيارات مختارة، مواصفات واضحة، وخدمات ما بعد البيع من تعديل وصيانة وحجز مواعيد.</p>
+            <p>نحرص على تجربة راقية من أول تواصل وحتى استلام السيارة، مع فريق يساعدك في اختيار السيارة والخدمة المناسبة.</p>
+            <div class="features">
+              <div class="feature">فخامة</div>
+              <div class="feature">أداء</div>
+              <div class="feature">ثقة</div>
+            </div>
+          </div>
+
+          <div class="lux-card video-box">
+            <video src="alharthi-video.mp4" autoplay muted loop playsinline controls></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cars">
+      <div class="container">
+        <div class="section-title">
+          <span>معرض السيارات</span>
+          <h2>بطاقات سيارات جاهزة للحجز</h2>
+          <p>نماذج مختارة يمكن تعديلها لاحقاً بالأسماء والصور والأسعار الفعلية المتوفرة في المعرض.</p>
+        </div>
+
+        <div class="cars-grid">
+          <article class="car-card">
+            <img src="hero.jpg" alt="بورشه 911 كاريرا" />
+            <div class="car-body">
+              <h3>بورشه 911 كاريرا</h3>
+              <ul class="specs">
+                <li>محرك 6 سلندر تيربو</li>
+                <li>قير PDK رياضي</li>
+                <li>داخلية جلد فاخر</li>
+              </ul>
+              <strong class="price">ابتداءً من 580,000 ريال</strong>
+              <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%A8%D9%88%D8%B1%D8%B4%D9%87%20911%20%D9%83%D8%A7%D8%B1%D9%8A%D8%B1%D8%A7" target="_blank" rel="noopener">حجز السيارة</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img src="hero.jpg" alt="مرسيدس AMG GT" />
+            <div class="car-body">
+              <h3>مرسيدس AMG GT</h3>
+              <ul class="specs">
+                <li>محرك V8 عالي الأداء</li>
+                <li>نظام تعليق رياضي</li>
+                <li>شاشات رقمية متطورة</li>
+              </ul>
+              <strong class="price">ابتداءً من 720,000 ريال</strong>
+              <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D8%B1%D8%B3%D9%8A%D8%AF%D8%B3%20AMG%20GT" target="_blank" rel="noopener">حجز السيارة</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img src="hero.jpg" alt="فيراري روما" />
+            <div class="car-body">
+              <h3>فيراري روما</h3>
+              <ul class="specs">
+                <li>محرك V8 تيربو</li>
+                <li>تصميم إيطالي فاخر</li>
+                <li>أنظمة قيادة رياضية</li>
+              </ul>
+              <strong class="price">ابتداءً من 950,000 ريال</strong>
+              <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%D8%B1%D8%A7%D8%B1%D9%8A%20%D8%B1%D9%88%D9%85%D8%A7" target="_blank" rel="noopener">حجز السيارة</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="tuning">
+      <div class="container">
+        <div class="section-title">
+          <span>قسم التعديل</span>
+          <h2>أداء أقوى وصوت يليق بسيارتك</h2>
+          <p>خدمات تعديل مدروسة للسيارات الرياضية والفاخرة مع مراعاة الاعتمادية وتجربة القيادة.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">T</div>
+            <h3>تيربو</h3>
+            <p>ترقية أنظمة التيربو وتحسين الاستجابة لرفع الأداء بطريقة احترافية.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D9%8A%D8%B1%D8%A8%D9%88" target="_blank" rel="noopener">اطلب الخدمة</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">EX</div>
+            <h3>عوادم رياضية</h3>
+            <p>حلول عوادم تمنح السيارة صوتاً رياضياً وحضوراً أقوى على الطريق.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%B9%D9%88%D8%A7%D8%AF%D9%85%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب الخدمة</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">HP</div>
+            <h3>تطوير الأداء</h3>
+            <p>برمجة وتحسينات أداء لرفع القوة والسلاسة حسب نوع السيارة واستخدامها.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A3%D8%AF%D8%A7%D8%A1%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A" target="_blank" rel="noopener">اطلب الخدمة</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="maintenance">
+      <div class="container">
+        <div class="section-title">
+          <span>قسم الصيانة</span>
+          <h2>عناية دقيقة تحافظ على قيمة سيارتك</h2>
+          <p>صيانة دورية وفحص شامل وخدمات سريعة بموعد مسبق لتبقى سيارتك بأفضل حالة.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" style="background: rgba(255,255,255,0.92); color: var(--soft-black);">
+            <div class="service-icon">01</div>
+            <h3 style="color: var(--black);">فحص شامل</h3>
+            <p style="color: var(--muted);">فحص للأنظمة الرئيسية، المحرك، الكهرباء، الفرامل، والتعليق.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%81%D8%AD%D8%B5%20%D8%B4%D8%A7%D9%85%D9%84" target="_blank" rel="noopener">حجز موعد</a>
+          </article>
+
+          <article class="service-card" style="background: rgba(255,255,255,0.92); color: var(--soft-black);">
+            <div class="service-icon">02</div>
+            <h3 style="color: var(--black);">تغيير زيت وفلتر</h3>
+            <p style="color: var(--muted);">زيوت وفلاتر مناسبة لنوع السيارة مع متابعة حالة السوائل الأساسية.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20%D8%B2%D9%8A%D8%AA%20%D9%88%D9%81%D9%84%D8%AA%D8%B1" target="_blank" rel="noopener">حجز موعد</a>
+          </article>
+
+          <article class="service-card" style="background: rgba(255,255,255,0.92); color: var(--soft-black);">
+            <div class="service-icon">03</div>
+            <h3 style="color: var(--black);">حجز موعد</h3>
+            <p style="color: var(--muted);">أرسل بيانات سيارتك والوقت المناسب، وسيتواصل معك الفريق للتأكيد.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">حجز موعد</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <span>التواصل</span>
+          <h2>جاهزون لخدمتك عبر واتساب</h2>
+          <p>للاستفسار عن السيارات، الأسعار، التعديل أو الصيانة تواصل معنا مباشرة.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-card">
+            <h3>رقم الجوال</h3>
+            <div class="phone">+966 50 023 1966</div>
+            <p class="contact-note">اضغط على الزر للتواصل الفوري مع فريق الحارثي للسيارات.</p>
+            <a class="btn btn-gold" href="https://wa.me/966500231966?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%AB%D9%8A" target="_blank" rel="noopener">تواصل واتساب</a>
+          </div>
+          <div class="lux-card contact-image" role="img" aria-label="سيارات رياضية فاخرة"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>الحارثي للسيارات - الطريق للجميع والتميز لنا</p>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="فتح البوت الذكي">؟</button>
+
+  <aside class="chat-widget" id="chatWidget" aria-label="محادثة البوت الذكي">
+    <div class="chat-header">
+      <div>
+        <strong>بوت الحارثي</strong>
+        <p>اسأل عن الأسعار، الحجز، الصيانة أو التعديل</p>
+      </div>
+      <button class="close-chat" id="closeChat" aria-label="إغلاق المحادثة">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message">مرحباً بك في الحارثي للسيارات. كيف أقدر أخدمك؟</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="اكتب سؤالك هنا..." autocomplete="off" />
+      <button type="submit">إرسال</button>
+    </form>
+  </aside>
+
+  <script>
+    const phoneNumber = "+966500231966";
+    const whatsappLink = "https://wa.me/966500231966";
+    const chatLauncher = document.getElementById("chatLauncher");
+    const chatWidget = document.getElementById("chatWidget");
+    const closeChat = document.getElementById("closeChat");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+
+    const botAnswers = [
+      {
+        keys: ["سعر", "الأسعار", "اسعار", "كم", "price"],
+        answer: "الأسعار تختلف حسب نوع السيارة والمواصفات. تواصل معنا على واتساب وسنرسل لك العروض المتوفرة فوراً."
+      },
+      {
+        keys: ["حجز", "احجز", "موعد", "reservation"],
+        answer: "للحجز أرسل اسم السيارة أو الخدمة المطلوبة عبر واتساب، وسيتم تأكيد الموعد معك مباشرة."
+      },
+      {
+        keys: ["صيانة", "زيت", "فلتر", "فحص", "maintenance"],
+        answer: "نوفر فحص شامل، تغيير زيت وفلتر، وحجز مواعيد صيانة. أرسل نوع سيارتك والموعد المناسب لك."
+      },
+      {
+        keys: ["تعديل", "تيربو", "عادم", "عوادم", "أداء", "اداء", "tuning"],
+        answer: "قسم التعديل يشمل التيربو، العوادم الرياضية، وتطوير الأداء حسب نوع السيارة وهدفك من التعديل."
+      },
+      {
+        keys: ["رقم", "تواصل", "جوال", "واتساب", "whatsapp"],
+        answer: `رقم التواصل المباشر هو ${phoneNumber}. يمكنك الضغط على زر واتساب في الموقع للتواصل فوراً.`
+      }
+    ];
+
+    function toggleChat(open) {
+      chatWidget.classList.toggle("open", open);
+      if (open) {
+        setTimeout(() => chatInput.focus(), 120);
+      }
+    }
+
+    function addMessage(text, type = "bot") {
+      const message = document.createElement("div");
+      message.className = `message ${type === "user" ? "user" : ""}`;
+      message.textContent = text;
+      chatMessages.appendChild(message);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function speakArabic(text) {
+      if (!("speechSynthesis" in window)) return;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function getBotReply(question) {
+      const normalized = question.trim().toLowerCase();
+      const match = botAnswers.find((item) =>
+        item.keys.some((key) => normalized.includes(key.toLowerCase()))
+      );
+
+      if (match) return match.answer;
+
+      return "أقدر أساعدك في الأسعار، الحجز، الصيانة، التعديل، ورقم التواصل. اكتب سؤالك أو تواصل معنا عبر واتساب.";
+    }
+
+    chatLauncher.addEventListener("click", () => {
+      toggleChat(!chatWidget.classList.contains("open"));
+    });
+
+    closeChat.addEventListener("click", () => {
+      toggleChat(false);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = chatInput.value.trim();
+      if (!question) return;
+
+      addMessage(question, "user");
+      chatInput.value = "";
+
+      const reply = getBotReply(question);
+      setTimeout(() => {
+        addMessage(reply);
+        speakArabic(reply);
+      }, 350);
+    });
+
+    document.querySelectorAll('a[href^="https://wa.me"]').forEach((link) => {
+      if (!link.href.includes("text=")) {
+        link.href = `${whatsappLink}?text=${encodeURIComponent("مرحباً، أرغب بالتواصل مع الحارثي للسيارات")}`;
+      }
+    });
+  </script>
+</body>
+</html>
